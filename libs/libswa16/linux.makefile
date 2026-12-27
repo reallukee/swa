@@ -11,7 +11,7 @@ SRC_DIR     ?= src
 INCLUDE_DIR ?= include
 
 CC      = gcc
-CFLAGS  = -std=c23 -Wall -Wextra -fPIC -I$(SRC_DIR) -I$(INCLUDE_DIR)
+CFLAGS  = -std=c23 -Wall -Wextra -fPIC -I$(SRC_DIR) -I$(INCLUDE_DIR) -DLIBSWA16_LIB
 LDFLAGS = -shared
 
 ifeq ($(debug),1)

@@ -16,3 +16,9 @@
 
 const uint64_t LIBSWA16_VERSION     = 200;
 const uint64_t LIBSWA16_MIN_VERSION = 200;
+
+#ifdef LIBSWA16_LIB
+const char* LIBSWA16_ID = "libswa16 v2.0 (200@alpha)";
+#else
+const char* LIBSWA16_ID = "libswa16 v2.0 (200@alpha) frontend";
+#endif

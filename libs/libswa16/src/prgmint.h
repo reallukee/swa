@@ -21,6 +21,8 @@
 #include "types/binint.h"
 #include "types/flag.h"
 
+#include "prgm.h"
+
 LIBSWA16_NAMESPACE_BEGIN
 
 typedef struct swa16_prgm
