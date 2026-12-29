@@ -167,7 +167,7 @@ bool swa16_fmt_inst_to_argtm(
         return false;
     }
 
-    swa16_cpu_regs_t srce = swa16_cpu_regs_from(inst->arg0);
+    swa16_cpu_regs_t srce = swa16_cpu_regs_from(inst->arg1);
 
     swa16_addr_t addr = 0;
 
@@ -181,6 +181,11 @@ bool swa16_fmt_inst_to_argtm(
     swa16_cpu_regs_t dest = swa16_cpu_regs_from(addr);
 
     if (!swa16_cpu_regs_isGp(dest))
+    {
+        return false;
+    }
+
+    if (!swa16_cpu_regs_get(cpu, dest, &addr))
     {
         return false;
     }

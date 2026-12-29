@@ -94,10 +94,10 @@ bool swa16_mac_isInit(const swa16_mac_t* mac)
         return false;
     }
 
-    return !swa16_cpu_isInit(mac->cpu) ||
-           !swa16_mem_isInit(mac->ram) ||
-           !swa16_mem_isInit(mac->rom) ||
-           !swa16_mem_isInit(mac->nvm);
+    return swa16_cpu_isInit(mac->cpu) &&
+           swa16_mem_isInit(mac->ram) &&
+           swa16_mem_isInit(mac->rom) &&
+           swa16_mem_isInit(mac->nvm);
 }
 
 
