@@ -1,6 +1,7 @@
 # Compilation
 [Bb]in/
 [Oo]bj/
+*.out
 
 # Repository
 *.temp/
