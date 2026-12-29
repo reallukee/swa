@@ -28,15 +28,15 @@ swa16_cpu_t* swa16_cpu_alloc()
     cpu->init = false;
 
     cpu->regs = (swa16_word_t*)calloc(
-        SWA16_CPU_REGS_SIZE, sizeof(cpu->regs)
+        SWA16_CPU_REGS_SIZE, sizeof(*cpu->regs)
     );
 
     cpu->pc = (swa16_word_t*)calloc(
-        SWA16_CPU_PC_SIZE, sizeof(cpu->pc)
+        SWA16_CPU_PC_SIZE, sizeof(*cpu->pc)
     );
 
     cpu->flgs = (swa16_word_t*)calloc(
-        SWA16_CPU_FLGS_SIZE, sizeof(cpu->flgs)
+        SWA16_CPU_FLGS_SIZE, sizeof(*cpu->flgs)
     );
 
     if (cpu->regs == NULL ||

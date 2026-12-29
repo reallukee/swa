@@ -30,7 +30,7 @@ bool swa16_mem_wrds_init(swa16_mem_t* mem)
         return true;
     }
 
-    memset(mem->wrds, 0, sizeof(mem->wrds));
+    memset(mem->wrds, 0, SWA16_MEM_WRDS_SIZE * sizeof(*mem->wrds));
 
     mem->wrds_init = true;
 
@@ -267,7 +267,7 @@ bool swa16_mem_wrds_load(swa16_mem_t* mem, const char* path)
         return false;
     }
 
-    fread(mem->wrds, sizeof(mem->wrds), SWA16_MEM_WRDS_SIZE, in);
+    fread(mem->wrds, sizeof(*mem->wrds), SWA16_MEM_WRDS_SIZE, in);
 
     fclose(in);
 
@@ -288,7 +288,7 @@ bool swa16_mem_wrds_unload(const swa16_mem_t* mem, const char* path)
         return false;
     }
 
-    fwrite(mem->wrds, sizeof(mem->wrds), SWA16_MEM_WRDS_SIZE, out);
+    fwrite(mem->wrds, sizeof(*mem->wrds), SWA16_MEM_WRDS_SIZE, out);
 
     fclose(out);
 

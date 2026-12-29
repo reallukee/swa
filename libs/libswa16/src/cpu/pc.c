@@ -30,7 +30,7 @@ bool swa16_cpu_pc_init(swa16_cpu_t* cpu)
         return true;
     }
 
-    memset(cpu->pc, 0, SWA16_CPU_PC_SIZE * sizeof(cpu->pc));
+    memset(cpu->pc, 0, SWA16_CPU_PC_SIZE * sizeof(*cpu->pc));
 
     cpu->pc_init = true;
 
@@ -303,7 +303,7 @@ bool swa16_cpu_pc_load(swa16_cpu_t* cpu, const char* path)
         return false;
     }
 
-    fread(&cpu->pc, sizeof(cpu->pc), 1, in);
+    fread(cpu->pc, sizeof(*cpu->pc), 1, in);
 
     fclose(in);
 
@@ -324,7 +324,7 @@ bool swa16_cpu_pc_unload(const swa16_cpu_t* cpu, const char* path)
         return false;
     }
 
-    fwrite(&cpu->pc, sizeof(cpu->pc), 1, out);
+    fwrite(cpu->pc, sizeof(*cpu->pc), 1, out);
 
     fclose(out);
 

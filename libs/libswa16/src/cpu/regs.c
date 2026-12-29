@@ -28,7 +28,7 @@ bool swa16_cpu_regs_init(swa16_cpu_t* cpu)
         return true;
     }
 
-    memset(cpu->regs, 0, SWA16_CPU_REGS_SIZE * sizeof(cpu->regs));
+    memset(cpu->regs, 0, SWA16_CPU_REGS_SIZE * sizeof(*cpu->regs));
 
     cpu->regs_init = true;
 
@@ -300,7 +300,7 @@ bool swa16_cpu_regs_load(swa16_cpu_t* cpu, const char* path)
         return false;
     }
 
-    fread(cpu->regs, sizeof(cpu->regs), SWA16_CPU_REGS_SIZE, in);
+    fread(cpu->regs, sizeof(*cpu->regs), SWA16_CPU_REGS_SIZE, in);
 
     fclose(in);
 
@@ -321,7 +321,7 @@ bool swa16_cpu_regs_unload(const swa16_cpu_t* cpu, const char* path)
         return false;
     }
 
-    fwrite(cpu->regs, sizeof(cpu->regs), SWA16_CPU_REGS_SIZE, out);
+    fwrite(cpu->regs, sizeof(*cpu->regs), SWA16_CPU_REGS_SIZE, out);
 
     fclose(out);
 

@@ -28,7 +28,7 @@ swa16_mem_t* swa16_mem_alloc()
     mem->init = false;
 
     mem->wrds = (swa16_word_t*)calloc(
-        SWA16_MEM_WRDS_SIZE, sizeof(mem->wrds)
+        SWA16_MEM_WRDS_SIZE, sizeof(*mem->wrds)
     );
 
     if (mem->wrds == NULL)
