@@ -102,7 +102,8 @@ bool swa16_cpu_isInit(const swa16_cpu_t* cpu)
         return false;
     }
 
-    return !swa16_cpu_regs_isInit(cpu) ||
-           !swa16_cpu_pc_isInit  (cpu) ||
-           !swa16_cpu_flgs_isInit(cpu);
+    return cpu->init                  &&
+           swa16_cpu_regs_isInit(cpu) &&
+           swa16_cpu_pc_isInit  (cpu) &&
+           swa16_cpu_flgs_isInit(cpu);
 }

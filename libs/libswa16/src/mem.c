@@ -86,5 +86,6 @@ bool swa16_mem_isInit(const swa16_mem_t* mem)
         return false;
     }
 
-    return !swa16_mem_wrds_isInit(mem);
+    return mem->init                  &&
+           swa16_mem_wrds_isInit(mem);
 }
