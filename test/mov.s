@@ -8,5 +8,10 @@
 ; Data Length     : 0x0000
 ; Text Length     : 0x0002
 
-MOV.AL %R0, #5    ; 0001 1 000 0101 0101 --- 0x1855
-HLT.AL            ; 0000 1 000 0000 0000 --- 0x0800
+$title       : mov.s
+$description : Mov
+$version     : 1.0
+$author      : Luca Pollicino
+
+MOVI.AL %R0, #5    ; 0001 1 000 0101 0101 --- 0x1855
+FLWI.AL            ; 0000 1 000 0000 0000 --- 0x0800
